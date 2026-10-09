@@ -44,7 +44,7 @@ def connect_mysql():
 
 def connect_db(sql_dialect, db_path):
     if sql_dialect == "SQLite":
-        conn = sqlite3.connect(db_path)
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)  # chỉ đọc: SQL do LLM sinh không sửa được CSDL
     elif sql_dialect == "MySQL":
         conn = connect_mysql()
     elif sql_dialect == "PostgreSQL":

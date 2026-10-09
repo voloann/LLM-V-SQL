@@ -1,0 +1,7 @@
+{
+    "717": "SELECT sp.power_name FROM superhero s JOIN hero_power hp ON s.id = hp.hero_id JOIN superpower sp ON hp.power_id = sp.id WHERE s.superhero_name = '3-D Man'\tsuperhero",
+    "719": "SELECT COUNT(*) FROM superhero s JOIN hero_power hp ON s.id = hp.hero_id JOIN superpower sp ON hp.power_id = sp.id WHERE sp.power_name = 'Super Strength' AND s.height_cm > 200\tsuperhero",
+    "723": "SELECT COUNT(*) FROM superhero s JOIN colour c ON s.eye_colour_id = c.id JOIN hero_power hp ON s.id = hp.hero_id JOIN superpower sp ON hp.power_id = sp.id WHERE c.colour = 'Blue' AND sp.power_name = 'Agility'\tsuperhero",
+    "724": "SELECT s.superhero_name FROM superhero s LEFT JOIN colour c1 ON s.eye_colour_id = c1.id LEFT JOIN colour c2 ON s.hair_colour_id = c2.id WHERE c1.colour = 'Blue' AND c2.colour = 'Blond'\tsuperhero",
+    "726": "SELECT s.superhero_name FROM superhero s WHERE s.publisher_id = (SELECT id FROM publisher WHERE publisher_name = 'Marvel Comics') ORDER BY s.height_cm DESC\tsuperhero"
+}

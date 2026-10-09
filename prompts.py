@@ -60,6 +60,7 @@ notice:
 Question: {query}
 ```sql
 {dummy_sql}
+```
 
 #format
 ```sql

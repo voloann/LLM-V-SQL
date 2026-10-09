@@ -1,0 +1,16 @@
+Dự đoán có trong file: 500/500
+EX theo mức độ khó: simple  52.0% (77/148), moderate  32.4% (81/250), challenging  24.5% (25/102)
+EX theo CSDL:
+  california_schools          26.7% (8/30)
+  card_games                  38.5% (20/52)
+  codebase_community          28.6% (14/49)
+  debit_card_specializing     30.0% (9/30)
+  european_football_2         49.0% (25/51)
+  financial                    6.2% (2/32)
+  formula_1                   31.8% (21/66)
+  student_club                60.4% (29/48)
+  superhero                   57.7% (30/52)
+  thrombosis_prediction       28.0% (14/50)
+  toxicology                  27.5% (11/40)
+SQL không chạy được: no such column 68, no such table 39, unrecognized token 7, ambiguous column name 5, no such function 4, near "AS" 2, misuse of aggregate function COUNT() 1, near "Code" 1
+EX theo question_id (bỏ câu trùng): 183/500 = 36.6%

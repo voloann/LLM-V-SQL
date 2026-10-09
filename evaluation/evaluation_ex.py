@@ -64,6 +64,11 @@ def load_ground_truth(gt_path, db_root_path):
     if gt_path.endswith(".json"):
         with open(gt_path, "r", encoding="utf-8") as f:
             data = json.load(f)
+        # load_predictions sắp dự đoán theo question_id tăng dần, nên ground truth cũng phải sắp như vậy
+        # (mini_dev_sqlite.json không theo thứ tự question_id). Câu trùng question_id chỉ giữ một lần.
+        seen = set()
+        data = [x for x in sorted(data, key=lambda x: int(x["question_id"]))
+                if not (x["question_id"] in seen or seen.add(x["question_id"]))]
         for item in data:
             sql = item.get("SQL", "").strip()
             db_id = item.get("db_id", "").strip()

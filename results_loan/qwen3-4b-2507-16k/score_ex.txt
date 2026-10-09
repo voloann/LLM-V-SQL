@@ -1,0 +1,6 @@
+    717 simple      ĐÚNG  
+    719 moderate    ĐÚNG  
+    723 moderate    ĐÚNG  
+    724 challenging ĐÚNG  
+    726 moderate    SAI   
+EX theo question_id (bỏ câu trùng): 4/5 = 80.0%

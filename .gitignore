@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+ollama_*.log
+Modelfile.*
+# 10 CSDL còn lại là liên kết do run_2models.sh tạo tới ../mini_dev_data/MINIDEV
+mini_dev_databases/*
+!mini_dev_databases/superhero/
+# lần chạy thử nhanh (LIMIT=...)
+results_loan/*_limit*/

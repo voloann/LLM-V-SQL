@@ -1,0 +1,143 @@
+
+--- BẮT ĐẦU TÍNH TOÁN KẾT QUẢ EX ---
+                     simple               moderate             challenging          total               
+count                1                    2                    2                    5                   
+======================================    EX    =====================================
+EX                   100.00               100.00               50.00                80.00               
+===========================================================================================
+Hoàn thành đánh giá EX cho SQLite trên tập Mini Dev
+
+
+--- KIỂM TRA BỘ TABLE MAPPINGS (LM STUDIO) ---
+[CREATE] Đang tạo view mapping cho DB 'superhero' qua LM Studio...
+[*] Đã có sẵn mapping của 1 database.
+
+[+] Table Mapping cho DB 'superhero':
+CREATE VIEW v_superhero_with_details AS
+SELECT 
+    s.id,
+    s.superhero_name,
+    s.full_name,
+    g.gender,
+    c1.colour AS eye_colour,
+    c2.colour AS hair_colour,
+    c3.colour AS skin_colour,
+    r.race,
+    p.publisher_name,
+    al.alignment,
+    s.height_cm,
+    s.weight_kg
+FROM superhero s
+LEFT JOIN gender g ON s.gender_id = g.id
+LEFT JOIN colour c1 ON s.eye_colour_id = c1.id
+LEFT JOIN colour c2 ON s.hair_colour_id = c2.id
+LEFT JOIN colour c3 ON s.skin_colour_id = c3.id
+LEFT JOIN race r ON s.race_id = r.id
+LEFT JOIN publisher p ON s.publisher_id = p.id
+LEFT JOIN alignment al ON s.alignment_id = al.id;
+
+CREATE VIEW v_hero_attribute_details AS
+SELECT 
+    ha.hero_id,
+    a.attribute_name,
+    ha.attribute_value
+FROM hero_attribute ha
+JOIN attribute a ON ha.attribute_id = a.id;
+
+CREATE VIEW v_hero_power_details AS
+SELECT 
+    hp.hero_id,
+    sp.power_name
+FROM hero_power hp
+JOIN superpower sp ON hp.power_id = sp.id;
+--------------------------------------------------
+
+=== BẮT ĐẦU CHẠY V-SQL VỚI LM STUDIO (6 câu) ===
+
+[Câu hỏi 1/6 - ID: 717] DB: superhero
+User Query: Please list all the superpowers of 3-D Man.
+Evidence  : 3-D Man refers to superhero_name = '3-D Man'; superpowers refers to power_name
+-> Input Prompt Question:
+Please list all the superpowers of 3-D Man.
+Evidence / External Knowledge: 3-D Man refers to superhero_name = '3-D Man'; superpowers refers to power_name
+Stage 1 (Dummy SQL): SELECT p.power_name FROM v_superhero_with_details s JOIN v_superhero_power sp ON s.superhero_name = sp.superhero_name JOIN v_power p ON sp.power_name = p.power_name WHERE s.superhero_name = '3-D Man'
+Stage 2 (Final SQL): SELECT sp.power_name FROM superhero s JOIN hero_power hp ON s.id = hp.hero_id JOIN superpower sp ON hp.power_id = sp.id WHERE s.superhero_name = '3-D Man'
+
+--- KẾT QUẢ THỰC THI TRÊN SQLITE ---
+-> Predicted Result : [('Agility',), ('Super Strength',), ('Stamina',), ('Super Speed',)] (Tổng 4 dòng)
+-> Gold SQL Result  : [('Agility',), ('Super Strength',), ('Stamina',), ('Super Speed',)] (Tổng 4 dòng)
+--------------------------------------------------
+
+[Câu hỏi 2/6 - ID: 719] DB: superhero
+User Query: Among the superheroes with the super power of "Super Strength", how many of them have a height of over 200cm?
+Evidence  : super power of "Super Strength" refers to power_name = 'Super Strength'; a height of over 200cm refers to height_cm > 200
+-> Input Prompt Question:
+Among the superheroes with the super power of "Super Strength", how many of them have a height of over 200cm?
+Evidence / External Knowledge: super power of "Super Strength" refers to power_name = 'Super Strength'; a height of over 200cm refers to height_cm > 200
+Stage 1 (Dummy SQL): SELECT COUNT(*) FROM v_superhero_with_details s JOIN super_powers sp ON s.id = sp.superhero_id WHERE sp.power_name = 'Super Strength' AND s.height_cm > 200
+Stage 2 (Final SQL): SELECT COUNT(*) FROM superhero s JOIN hero_power hp ON s.id = hp.hero_id JOIN superpower sp ON hp.power_id = sp.id WHERE sp.power_name = 'Super Strength' AND s.height_cm > 200
+
+--- KẾT QUẢ THỰC THI TRÊN SQLITE ---
+-> Predicted Result : [(56,)] (Tổng 1 dòng)
+-> Gold SQL Result  : [(56,)] (Tổng 1 dòng)
+--------------------------------------------------
+
+[Câu hỏi 3/6 - ID: 723] DB: superhero
+User Query: Among the superheroes with blue eyes, how many of them have the super power of "Agility"?
+Evidence  : blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of "Agility" refers to power_name = 'Agility'
+-> Input Prompt Question:
+Among the superheroes with blue eyes, how many of them have the super power of "Agility"?
+Evidence / External Knowledge: blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of "Agility" refers to power_name = 'Agility'
+Stage 1 (Dummy SQL): SELECT COUNT(*) FROM v_superhero_with_details s JOIN colour c ON s.eye_colour = c.colour JOIN power p ON s.id = p.superhero_id WHERE c.colour = 'Blue' AND p.power_name = 'Agility'
+Stage 2 (Final SQL): SELECT COUNT(*) FROM superhero s JOIN colour c ON s.eye_colour_id = c.id JOIN hero_power hp ON s.id = hp.hero_id JOIN superpower sp ON hp.power_id = sp.id WHERE c.colour = 'Blue' AND sp.power_name = 'Agility'
+
+--- KẾT QUẢ THỰC THI TRÊN SQLITE ---
+-> Predicted Result : [(83,)] (Tổng 1 dòng)
+-> Gold SQL Result  : [(83,)] (Tổng 1 dòng)
+--------------------------------------------------
+
+[Câu hỏi 4/6 - ID: 724] DB: superhero
+User Query: Please list the superhero names of all the superheroes that have blue eyes and blond hair.
+Evidence  : blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id; super power of "Agility" refers to power_name = 'Agility'
+-> Input Prompt Question:
+Please list the superhero names of all the superheroes that have blue eyes and blond hair.
+Evidence / External Knowledge: blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id; super power of "Agility" refers to power_name = 'Agility'
+Stage 1 (Dummy SQL): SELECT s.superhero_name FROM v_superhero_with_details s JOIN colour c1 ON s.eye_colour = c1.colour JOIN colour c2 ON s.hair_colour = c2.colour WHERE c1.colour = 'Blue' AND c2.colour = 'Blond'
+Stage 2 (Final SQL): SELECT s.superhero_name FROM superhero s LEFT JOIN colour c1 ON s.eye_colour_id = c1.id LEFT JOIN colour c2 ON s.hair_colour_id = c2.id WHERE c1.colour = 'Blue' AND c2.colour = 'Blond'
+
+--- KẾT QUẢ THỰC THI TRÊN SQLITE ---
+-> Predicted Result : [('Adam Monroe',), ('Adam Strange',), ('Agent 13',), ('Alan Scott',), ('Angel',)] ... (Tổng 90 dòng)
+-> Gold SQL Result  : [('Adam Monroe',), ('Adam Strange',), ('Agent 13',), ('Alan Scott',), ('Angel',)] ... (Tổng 90 dòng)
+--------------------------------------------------
+
+[Câu hỏi 5/6 - ID: 724] DB: superhero
+User Query: Please list the superhero names of all the superheroes that have blue eyes and blond hair.
+Evidence  : blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id; super power of "Agility" refers to power_name = 'Agility'
+-> Input Prompt Question:
+Please list the superhero names of all the superheroes that have blue eyes and blond hair.
+Evidence / External Knowledge: blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id; super power of "Agility" refers to power_name = 'Agility'
+Stage 1 (Dummy SQL): SELECT s.superhero_name FROM v_superhero_with_details s JOIN colour c1 ON s.eye_colour = c1.colour JOIN colour c2 ON s.hair_colour = c2.colour WHERE c1.colour = 'Blue' AND c2.colour = 'Blond'
+Stage 2 (Final SQL): SELECT s.superhero_name FROM superhero s LEFT JOIN colour c1 ON s.eye_colour_id = c1.id LEFT JOIN colour c2 ON s.hair_colour_id = c2.id WHERE c1.colour = 'Blue' AND c2.colour = 'Blond'
+
+--- KẾT QUẢ THỰC THI TRÊN SQLITE ---
+-> Predicted Result : [('Adam Monroe',), ('Adam Strange',), ('Agent 13',), ('Alan Scott',), ('Angel',)] ... (Tổng 90 dòng)
+-> Gold SQL Result  : [('Adam Monroe',), ('Adam Strange',), ('Agent 13',), ('Alan Scott',), ('Angel',)] ... (Tổng 90 dòng)
+--------------------------------------------------
+
+[Câu hỏi 6/6 - ID: 726] DB: superhero
+User Query: Rank heroes published by Marvel Comics by their height in descending order.
+Evidence  : name refers to superhero_name; the tallest hero refers to MAX(height_cm); published by Marvel Comics refers to publisher_name = 'Marvel Comics'
+-> Input Prompt Question:
+Rank heroes published by Marvel Comics by their height in descending order.
+Evidence / External Knowledge: name refers to superhero_name; the tallest hero refers to MAX(height_cm); published by Marvel Comics refers to publisher_name = 'Marvel Comics'
+Stage 1 (Dummy SQL): SELECT superhero_name FROM v_superhero_with_details WHERE publisher_name = 'Marvel Comics' ORDER BY height_cm DESC
+Stage 2 (Final SQL): SELECT s.superhero_name FROM superhero s WHERE s.publisher_id = (SELECT id FROM publisher WHERE publisher_name = 'Marvel Comics') ORDER BY s.height_cm DESC
+
+--- KẾT QUẢ THỰC THI TRÊN SQLITE ---
+-> Predicted Result : [('Surtur',), ('Ymir',), ('Bloodwraith',), ('Utgard-Loki',), ('Fin Fang Foom',)] ... (Tổng 387 dòng)
+-> Gold SQL Result  : [('Surtur', 30480, 1), ('Ymir', 30480, 1), ('Bloodwraith', 3050, 3), ('Utgard-Loki', 1520, 4), ('Fin Fang Foom', 975, 5)] ... (Tổng 387 dòng)
+--------------------------------------------------
+
+[+] Đã lưu kết quả vào: predict_dev.json
+
+=== BẮT ĐẦU ĐÁNH GIÁ EXECUTION ACCURACY (EX) ===

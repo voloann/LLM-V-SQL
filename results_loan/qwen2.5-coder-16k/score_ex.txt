@@ -1,0 +1,6 @@
+    717 simple      ĐÚNG  
+    719 moderate    ĐÚNG  
+    723 moderate    SAI   no such table: v_superpower
+    724 challenging ĐÚNG  
+    726 moderate    SAI   no such column: publisher_name
+EX theo question_id (bỏ câu trùng): 3/5 = 60.0%
