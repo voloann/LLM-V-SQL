@@ -1,0 +1,142 @@
+{
+  "status": "done",
+  "message": "",
+  "config": {
+    "selection": {
+      "mode": "filter",
+      "db": "all",
+      "difficulty": "all",
+      "limit": 5,
+      "seed": 42
+    },
+    "frameworks": [
+      "direct",
+      "vsql"
+    ],
+    "source": "live",
+    "model": "gpt-6-luna",
+    "view_mode": "paper",
+    "schema_mode": "described",
+    "replay_run": null,
+    "budget_usd": 0.25,
+    "step_delay_s": 0.0,
+    "total_questions": 5
+  },
+  "summary": {
+    "total_questions": 5,
+    "frameworks": {
+      "direct": {
+        "done": 5,
+        "correct": 2,
+        "ex": 40.0,
+        "avg_latency_s": 1.44
+      },
+      "vsql": {
+        "done": 5,
+        "correct": 3,
+        "ex": 60.0,
+        "avg_latency_s": 2.92,
+        "stage1_correct": 3,
+        "stage1_ex": 60.0,
+        "view_leaks": 0
+      }
+    },
+    "by_difficulty": {
+      "simple": {
+        "direct": {
+          "done": 3,
+          "correct": 2
+        },
+        "vsql": {
+          "done": 3,
+          "correct": 2
+        }
+      },
+      "moderate": {
+        "direct": {
+          "done": 2,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 2,
+          "correct": 1
+        }
+      },
+      "challenging": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      }
+    },
+    "by_db": {
+      "card_games": {
+        "direct": {
+          "done": 1,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 0
+        }
+      },
+      "codebase_community": {
+        "direct": {
+          "done": 1,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 1
+        }
+      },
+      "european_football_2": {
+        "direct": {
+          "done": 1,
+          "correct": 1
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 1
+        }
+      },
+      "student_club": {
+        "direct": {
+          "done": 1,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 0
+        }
+      },
+      "debit_card_specializing": {
+        "direct": {
+          "done": 1,
+          "correct": 1
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 1
+        }
+      }
+    },
+    "pairs": {
+      "n": 5,
+      "both": 2,
+      "neither": 2,
+      "direct_only": 0,
+      "vsql_only": 1,
+      "p": 1.0
+    },
+    "cost_usd": 0.0024938000000000004,
+    "prompt_tokens": 21093,
+    "completion_tokens": 769,
+    "llm_errors": 0,
+    "elapsed_s": 26.3
+  }
+}

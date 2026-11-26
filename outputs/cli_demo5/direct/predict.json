@@ -1,0 +1,7 @@
+{
+  "1435": "SELECT event.event_name FROM event WHERE event.type = 'Game' AND event.status = 'Closed' AND event.event_date BETWEEN '2019-03-15' AND '2020-03-20'\tstudent_club",
+  "1148": "SELECT 100.0 * COUNT(CASE WHEN Player.height < 180 AND Player_Attributes.overall_rating > 70 THEN Player.id END) / COUNT(Player.id) FROM Player JOIN Player_Attributes ON Player.player_api_id = Player_Attributes.player_api_id\teuropean_football_2",
+  "1156": "SELECT Patient.ID, CAST(strftime('%Y', 'now') AS INTEGER) - CAST(strftime('%Y', Patient.Birthday) AS INTEGER) FROM Patient JOIN Examination ON Patient.ID = Examination.ID WHERE Examination.RVVT = '+'\tthrombosis_prediction",
+  "555": "SELECT AVG(posts.Score) FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE users.DisplayName = 'csgillespie'\tcodebase_community",
+  "955": "SELECT races.year, AVG( CAST(SUBSTR(results.time, 1, 2) AS INTEGER) * 3600 + CAST(SUBSTR(results.time, 4, 2) AS INTEGER) * 60 + CAST(SUBSTR(results.time, 7) AS REAL) ) FROM races JOIN results ON races.raceId = results.raceId WHERE races.year < 1975 AND results.positionOrder = 1 AND results.time IS NOT NULL GROUP BY races.year\tformula_1"
+}

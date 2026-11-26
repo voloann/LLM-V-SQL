@@ -1,0 +1,91 @@
+{
+  "status": "cancelled",
+  "message": "Đã dừng theo yêu cầu",
+  "config": {
+    "selection": {
+      "mode": "filter",
+      "db": "all",
+      "difficulty": "all",
+      "limit": 10,
+      "seed": 79
+    },
+    "frameworks": [
+      "direct",
+      "vsql"
+    ],
+    "source": "live",
+    "model": "gpt-6-luna",
+    "view_mode": "paper",
+    "schema_mode": "described",
+    "replay_run": null,
+    "budget_usd": 0.25,
+    "step_delay_s": 0.0,
+    "total_questions": 10
+  },
+  "summary": {
+    "total_questions": 10,
+    "frameworks": {
+      "direct": {
+        "done": 0,
+        "correct": 0,
+        "ex": 0.0,
+        "avg_latency_s": 0.0
+      },
+      "vsql": {
+        "done": 0,
+        "correct": 0,
+        "ex": 0.0,
+        "avg_latency_s": 0.0,
+        "stage1_correct": 0,
+        "stage1_ex": 0.0,
+        "view_leaks": 0
+      }
+    },
+    "by_difficulty": {
+      "simple": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      },
+      "moderate": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      },
+      "challenging": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      }
+    },
+    "by_db": {},
+    "pairs": {
+      "n": 0,
+      "both": 0,
+      "neither": 0,
+      "direct_only": 0,
+      "vsql_only": 0,
+      "p": 1.0
+    },
+    "cost_usd": 0.00027780000000000003,
+    "prompt_tokens": 2708,
+    "completion_tokens": 14,
+    "llm_errors": 0,
+    "elapsed_s": 3.4
+  }
+}

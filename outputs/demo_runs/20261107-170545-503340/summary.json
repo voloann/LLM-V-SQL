@@ -1,0 +1,108 @@
+{
+  "status": "cancelled",
+  "message": "Đã dừng theo yêu cầu",
+  "config": {
+    "selection": {
+      "mode": "filter",
+      "db": "all",
+      "difficulty": "challenging",
+      "limit": 10,
+      "seed": 42
+    },
+    "frameworks": [
+      "direct",
+      "vsql"
+    ],
+    "source": "live",
+    "model": "qwen2.5-coder-32b-16k",
+    "view_mode": "paper",
+    "schema_mode": "described",
+    "replay_run": null,
+    "budget_usd": 0.25,
+    "step_delay_s": 0.0,
+    "total_questions": 10
+  },
+  "summary": {
+    "total_questions": 10,
+    "frameworks": {
+      "direct": {
+        "done": 2,
+        "correct": 0,
+        "ex": 0.0,
+        "avg_latency_s": 33.25
+      },
+      "vsql": {
+        "done": 1,
+        "correct": 0,
+        "ex": 0.0,
+        "avg_latency_s": 54.66,
+        "stage1_correct": 0,
+        "stage1_ex": 0.0,
+        "view_leaks": 0
+      }
+    },
+    "by_difficulty": {
+      "simple": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      },
+      "moderate": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      },
+      "challenging": {
+        "direct": {
+          "done": 2,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 0
+        }
+      }
+    },
+    "by_db": {
+      "california_schools": {
+        "direct": {
+          "done": 1,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 0
+        }
+      },
+      "toxicology": {
+        "direct": {
+          "done": 1,
+          "correct": 0
+        }
+      }
+    },
+    "pairs": {
+      "n": 1,
+      "both": 0,
+      "neither": 1,
+      "direct_only": 0,
+      "vsql_only": 0,
+      "p": 1.0
+    },
+    "cost_usd": 0.0,
+    "prompt_tokens": 7124,
+    "completion_tokens": 631,
+    "llm_errors": 0,
+    "elapsed_s": 144.7
+  }
+}

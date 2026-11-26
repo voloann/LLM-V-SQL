@@ -1,0 +1,10 @@
+{"question_id": 356, "db_id": "card_games", "difficulty": "simple", "question": "How many cards have infinite power?", "results": {}}
+{"question_id": 414, "db_id": "card_games", "difficulty": "simple", "question": "What language is the set of 180 cards that belongs to the Ravnica block translated into?", "results": {}}
+{"question_id": 555, "db_id": "codebase_community", "difficulty": "simple", "question": "What is the average score of the posts owned by the user csgillespie?", "results": {}}
+{"question_id": 733, "db_id": "superhero", "difficulty": "moderate", "question": "How many gold-eyed superheroes did Marvel Comics publish?", "results": {}}
+{"question_id": 955, "db_id": "formula_1", "difficulty": "challenging", "question": "What is the average time in seconds of champion for each year, before year 1975?", "results": {}}
+{"question_id": 1148, "db_id": "european_football_2", "difficulty": "moderate", "question": "What is the percentage of players that are under 180 cm who have an overall strength of more than 70?", "results": {}}
+{"question_id": 1156, "db_id": "thrombosis_prediction", "difficulty": "moderate", "question": "State the ID and age of patient with positive degree of coagulation.", "results": {}}
+{"question_id": 1267, "db_id": "thrombosis_prediction", "difficulty": "moderate", "question": "Among the patients with normal anti-SM, how many of them does not have thrombosis?", "results": {}}
+{"question_id": 1275, "db_id": "thrombosis_prediction", "difficulty": "moderate", "question": "Among the patients who has a normal level of anti-centromere and a normal level of anti-SSB, how many of them are male?", "results": {}}
+{"question_id": 1435, "db_id": "student_club", "difficulty": "moderate", "question": "List the names of closed event as \"game\" that was closed from 3/15/2019 to 3/20/2020.", "results": {}}

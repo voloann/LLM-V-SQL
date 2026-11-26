@@ -1,0 +1,253 @@
+{
+  "model": "gpt-6-luna",
+  "view_mode": "paper",
+  "schema_mode": "described",
+  "aborted": null,
+  "n_complete": 5,
+  "reused_traces": {
+    "direct": 0,
+    "vsql": 0
+  },
+  "new_spend": {
+    "usd": 0.0027,
+    "prompt_tokens": 21323,
+    "completion_tokens": 1046
+  },
+  "view_gap": {
+    "gap": {
+      "direct": {
+        "correct": 0,
+        "n": 0,
+        "ex": 0.0
+      },
+      "stage1": {
+        "correct": 0,
+        "n": 0,
+        "ex": 0.0
+      },
+      "vsql": {
+        "correct": 0,
+        "n": 0,
+        "ex": 0.0
+      }
+    },
+    "no_gap": {
+      "direct": {
+        "correct": 4,
+        "n": 5,
+        "ex": 80.0
+      },
+      "stage1": {
+        "correct": 2,
+        "n": 5,
+        "ex": 40.0
+      },
+      "vsql": {
+        "correct": 4,
+        "n": 5,
+        "ex": 80.0
+      }
+    }
+  },
+  "this_model": {
+    "direct": {
+      "correct": 4,
+      "n": 5,
+      "ex": 80.0
+    },
+    "stage1": {
+      "correct": 2,
+      "n": 5,
+      "ex": 40.0
+    },
+    "vsql": {
+      "correct": 4,
+      "n": 5,
+      "ex": 80.0
+    }
+  },
+  "base_7b_same_questions": {
+    "direct": {
+      "correct": 4,
+      "n": 5,
+      "ex": 80.0
+    },
+    "stage1": {
+      "correct": 2,
+      "n": 5,
+      "ex": 40.0
+    },
+    "vsql": {
+      "correct": 3,
+      "n": 5,
+      "ex": 60.0
+    }
+  },
+  "by_difficulty": {
+    "moderate": {
+      "direct": {
+        "correct": 3,
+        "n": 3,
+        "ex": 100.0
+      },
+      "stage1": {
+        "correct": 2,
+        "n": 3,
+        "ex": 66.67
+      },
+      "vsql": {
+        "correct": 3,
+        "n": 3,
+        "ex": 100.0
+      }
+    },
+    "simple": {
+      "direct": {
+        "correct": 1,
+        "n": 1,
+        "ex": 100.0
+      },
+      "stage1": {
+        "correct": 0,
+        "n": 1,
+        "ex": 0.0
+      },
+      "vsql": {
+        "correct": 1,
+        "n": 1,
+        "ex": 100.0
+      }
+    },
+    "challenging": {
+      "direct": {
+        "correct": 0,
+        "n": 1,
+        "ex": 0.0
+      },
+      "stage1": {
+        "correct": 0,
+        "n": 1,
+        "ex": 0.0
+      },
+      "vsql": {
+        "correct": 0,
+        "n": 1,
+        "ex": 0.0
+      }
+    }
+  },
+  "by_db": {
+    "codebase_community": {
+      "direct": 1,
+      "stage1": 0,
+      "vsql": 1,
+      "n": 1
+    },
+    "european_football_2": {
+      "direct": 1,
+      "stage1": 1,
+      "vsql": 1,
+      "n": 1
+    },
+    "formula_1": {
+      "direct": 0,
+      "stage1": 0,
+      "vsql": 0,
+      "n": 1
+    },
+    "student_club": {
+      "direct": 1,
+      "stage1": 1,
+      "vsql": 1,
+      "n": 1
+    },
+    "thrombosis_prediction": {
+      "direct": 1,
+      "stage1": 0,
+      "vsql": 1,
+      "n": 1
+    }
+  },
+  "direct_vs_vsql_this_model": {
+    "a_only": 0,
+    "b_only": 0,
+    "exact_p": 1.0
+  },
+  "direct_7b_vs_this_model": {
+    "a_only": 0,
+    "b_only": 0,
+    "exact_p": 1.0
+  },
+  "vsql_7b_vs_this_model": {
+    "a_only": 0,
+    "b_only": 1,
+    "exact_p": 1.0
+  },
+  "direct_only_breakdown": {
+    "stage1_wrong": 0,
+    "stage1_right_stage2_broke": 0
+  },
+  "stage_transitions": {
+    "S1bad->FINok": 2,
+    "S1bad->FINbad": 1,
+    "S1ok->FINok": 2
+  },
+  "classes": {
+    "direct": {
+      "correct": 4,
+      "wrong_values": 1
+    },
+    "stage1": {
+      "wrong_values": 2,
+      "correct": 2,
+      "syntax": 1
+    },
+    "vsql": {
+      "correct": 4,
+      "wrong_values": 1
+    }
+  },
+  "coverage": {
+    "gap": {
+      "direct": {
+        "correct": 1,
+        "n": 2,
+        "ex": 50.0
+      },
+      "stage1": {
+        "correct": 0,
+        "n": 2,
+        "ex": 0.0
+      },
+      "vsql": {
+        "correct": 1,
+        "n": 2,
+        "ex": 50.0
+      }
+    },
+    "no_gap": {
+      "direct": {
+        "correct": 3,
+        "n": 3,
+        "ex": 100.0
+      },
+      "stage1": {
+        "correct": 2,
+        "n": 3,
+        "ex": 66.67
+      },
+      "vsql": {
+        "correct": 3,
+        "n": 3,
+        "ex": 100.0
+      }
+    }
+  },
+  "view_leak": 0,
+  "avg_latency_s": {
+    "direct": 2.6,
+    "vsql": 5.4
+  },
+  "llm_errors": 0,
+  "elapsed_s": 42
+}

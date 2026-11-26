@@ -1,0 +1,113 @@
+{
+  "status": "done",
+  "message": "",
+  "config": {
+    "selection": {
+      "mode": "ids",
+      "ids": [
+        1481,
+        1526,
+        1171
+      ]
+    },
+    "frameworks": [
+      "direct",
+      "vsql"
+    ],
+    "source": "live",
+    "model": "gpt-6-luna",
+    "view_mode": "paper",
+    "schema_mode": "described",
+    "replay_run": null,
+    "budget_usd": 0.25,
+    "step_delay_s": 0.0,
+    "total_questions": 3
+  },
+  "summary": {
+    "total_questions": 3,
+    "frameworks": {
+      "direct": {
+        "done": 3,
+        "correct": 0,
+        "ex": 0.0,
+        "avg_latency_s": 3.11
+      },
+      "vsql": {
+        "done": 3,
+        "correct": 0,
+        "ex": 0.0,
+        "avg_latency_s": 5.36,
+        "stage1_correct": 0,
+        "stage1_ex": 0.0,
+        "view_leaks": 0
+      }
+    },
+    "by_difficulty": {
+      "simple": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      },
+      "moderate": {
+        "direct": {
+          "done": 0,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 0,
+          "correct": 0
+        }
+      },
+      "challenging": {
+        "direct": {
+          "done": 3,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 3,
+          "correct": 0
+        }
+      }
+    },
+    "by_db": {
+      "debit_card_specializing": {
+        "direct": {
+          "done": 2,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 2,
+          "correct": 0
+        }
+      },
+      "thrombosis_prediction": {
+        "direct": {
+          "done": 1,
+          "correct": 0
+        },
+        "vsql": {
+          "done": 1,
+          "correct": 0
+        }
+      }
+    },
+    "pairs": {
+      "n": 3,
+      "both": 0,
+      "neither": 3,
+      "direct_only": 0,
+      "vsql_only": 0,
+      "p": 1.0
+    },
+    "cost_usd": 0.0018085,
+    "prompt_tokens": 7745,
+    "completion_tokens": 2068,
+    "llm_errors": 0,
+    "elapsed_s": 26.3
+  }
+}
